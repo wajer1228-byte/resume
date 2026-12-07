@@ -24,25 +24,14 @@
   <!-- 頂部導覽列 -->
   <header class="fixed top-0 left-0 right-0 z-50 bg-slate-900/80 backdrop-blur-md border-b border-slate-800">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <a href="#hero" class="flex items-center gap-2">
+      <a href="index.html" class="flex items-center gap-2">
         <span class="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-black text-white text-sm shadow-lg shadow-blue-500/25">韋志</span>
         <span class="font-bold text-base sm:text-lg text-white tracking-tight">陳韋志 | 專業經歷簡介</span>
       </a>
 
-      <nav class="hidden md:flex items-center space-x-6 text-sm text-slate-300">
-        <a href="#about" class="hover:text-blue-400 transition-colors">關於我</a>
-        <a href="#competencies" class="hover:text-blue-400 transition-colors">核心專業</a>
-        <a href="#projects" class="hover:text-emerald-400 font-semibold transition-colors">專案分析 ✨</a>
-        <a href="#experience" class="hover:text-blue-400 transition-colors">營運實績</a>
-        <a href="#contact" class="hover:text-blue-400 transition-colors">聯絡資訊</a>
-      </nav>
-
       <div class="flex items-center gap-3">
         <a href="index.html" class="px-3.5 py-1.5 text-xs sm:text-sm font-semibold text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 rounded-lg transition-all flex items-center gap-1.5 shadow-sm">
-          <svg class="w-4 h-4 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
-          </svg>
-          檢視完整履歷
+          ← 回到完整履歷
         </a>
       </div>
     </div>
@@ -331,6 +320,80 @@
           <div class="flex gap-3 w-full sm:w-auto">
             <a href="project-fb-startup.html" class="flex-1 sm:flex-none px-6 py-3 text-center text-xs sm:text-sm font-bold text-white bg-emerald-600 hover:bg-emerald-500 rounded-xl transition-all shadow-lg shadow-emerald-600/30 flex items-center justify-center gap-2">
               <span>閱讀完整專案分析與利弊報告</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 專案二大卡片：2.0 商業多情境壓力測試 × 促銷折價決策儀表板 -->
+      <div class="mt-10 bg-gradient-to-br from-slate-800/90 to-slate-800/50 border border-blue-500/30 rounded-3xl p-6 sm:p-10 shadow-2xl space-y-8 relative overflow-hidden">
+        
+        <div class="absolute -right-10 -bottom-10 w-64 h-64 bg-blue-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="space-y-4">
+          <div class="flex flex-wrap items-center gap-2 text-xs">
+            <span class="px-3 py-1 rounded-full bg-blue-500/20 text-blue-300 font-bold border border-blue-500/30">專案 02・2.0 旗艦版</span>
+            <span class="px-3 py-1 rounded-full bg-slate-700/60 text-slate-300 font-medium">CVP 損益兩平</span>
+            <span class="px-3 py-1 rounded-full bg-slate-700/60 text-slate-300 font-medium">三情境壓力測試</span>
+            <span class="px-3 py-1 rounded-full bg-slate-700/60 text-slate-300 font-medium">促銷折價矩陣</span>
+          </div>
+
+          <h4 class="text-xl sm:text-2xl font-black text-white leading-snug">
+            《素食壽司加涼麵 店面式｜2.0 商業多情境壓力測試 × 促銷折價決策儀表板》
+          </h4>
+          
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
+            將企管系 CVP（成本－數量－利潤）模型轉化為純前端互動式決策儀表板。預設固定成本 NT$ 150,000、售價 NT$ 150、單位變動成本 NT$ 50，支援即時滑桿試算、Chart.js 損益交叉圖、樂觀／基準／悲觀三情境壓力測試，以及促銷折扣補償銷量成長率矩陣與一鍵 PDF 報告匯出。
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 pt-2">
+          <div class="bg-slate-900/60 border border-slate-700/70 rounded-2xl p-4 space-y-2">
+            <div class="text-emerald-400 font-bold text-sm flex items-center gap-1.5">
+              <span>🎛️</span> 即時參數連動
+            </div>
+            <p class="text-xs text-slate-300 pt-1">
+              4 組滑桿與數字框雙向同步，即時計算損益兩平量、營業額、安全邊際率與淨利潤。
+            </p>
+          </div>
+
+          <div class="bg-slate-900/60 border border-slate-700/70 rounded-2xl p-4 space-y-2">
+            <div class="text-blue-400 font-bold text-sm flex items-center gap-1.5">
+              <span>📈</span> Chart.js 動態圖表
+            </div>
+            <p class="text-xs text-slate-300 pt-1">
+              視覺化呈現總營收線與總成本線交叉點，並附帶三大情境淨利潤群組長條圖對比。
+            </p>
+          </div>
+
+          <div class="bg-slate-900/60 border border-slate-700/70 rounded-2xl p-4 space-y-2">
+            <div class="text-amber-400 font-bold text-sm flex items-center gap-1.5">
+              <span>🛡️</span> 三情境壓力測試
+            </div>
+            <p class="text-xs text-slate-300 pt-1">
+              同步對比樂觀（+30% 銷量 / -10% 成本）、基準與悲觀（-30% 銷量 / +15% 成本）風險等級。
+            </p>
+          </div>
+
+          <div class="bg-slate-900/60 border border-rose-500/40 rounded-2xl p-4 space-y-2">
+            <div class="text-rose-400 font-bold text-sm flex items-center gap-1.5">
+              <span>🏷️</span> 促銷折價決策矩陣
+            </div>
+            <p class="text-xs text-slate-300 pt-1">
+              內建 95 折至 8 折試算，自動算出補償銷量成長率，跌破變動成本即跳出毛利不足警示。
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row gap-4 items-center justify-between border-t border-slate-700/80">
+          <div class="text-xs text-slate-400">
+            支援分頁切換、CSO AI 經營決策建議摘要與一鍵列印／另存為商業決策評估 PDF。
+          </div>
+          <div class="flex gap-3 w-full sm:w-auto">
+            <a href="calculator.html" class="flex-1 sm:flex-none px-6 py-3 text-center text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-all shadow-lg shadow-blue-600/30 flex items-center justify-center gap-2">
+              <span>開啟 2.0 商業決策儀表板</span>
               <span>→</span>
             </a>
           </div>
