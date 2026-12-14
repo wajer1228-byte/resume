@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>信驊科技 (5274) 企業財報與營運多維度戰情室 | Web BI Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      --bg-base: #0b1120;
+      --bg-surface: #111827;
+      --bg-card: #162033;
+      --bg-card-hover: #1c2942;
+      --border: #26344d;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #38bdf8;
+      --accent-indigo: #818cf8;
+      --accent-emerald: #34d399;
+      --accent-amber: #fbbf24;
+      --accent-rose: #fb7185;
+      --accent-cyan: #22d3ee;
+      --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "Microsoft JhengHei", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #162447 0%, var(--bg-base) 45%);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 24px 20px 48px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 20px;
+      padding: 24px 28px;
+      background: linear-gradient(135deg, rgba(22, 32, 51, 0.95), rgba(17, 24, 39, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow-lg);
+      margin-bottom: 20px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .ticker-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+    }
+
+    .badge-ticker {
+      background: rgba(56, 189, 248, 0.16);
+      color: var(--accent-blue);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-sector {
+      background: rgba(129, 140, 248, 0.15);
+      color: var(--accent-indigo);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+    }
+
+    .badge-unit {
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--accent-amber);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    /* Source Links Bar */
+    .source-links {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .source-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .link-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .source-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      background: rgba(30, 41, 59, 0.9);
+      color: var(--accent-blue);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .source-btn:hover {
+      background: rgba(56, 189, 248, 0.15);
+      border-color: var(--accent-blue);
+      transform: translateY(-1px);
+    }
+
+    /* Controls Bar */
+    .controls-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-label {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      margin-right: 4px;
+      font-weight: 600;
+    }
+
+    .pill-btn {
+      padding: 6px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .pill-btn.active {
+      background: rgba(56, 189, 248, 0.2);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .export-btn {
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--accent-emerald);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .export-btn:hover {
+      background: rgba(52, 211, 153, 0.22);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .kpi-title {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 6px;
+    }
+
+    .kpi-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.8rem;
+      align-items: center;
+    }
+
+    .delta-up {
+      color: var(--accent-emerald);
+      background: rgba(52, 211, 153, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .delta-down {
+      color: var(--accent-rose);
+      background: rgba(251, 113, 133, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .delta-neutral {
+      color: var(--accent-amber);
+      background: rgba(251, 191, 36, 0.12);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .chart-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+    }
+
+    .col-7 { grid-column: span 7; }
+    .col-5 { grid-column: span 5; }
+    .col-6 { grid-column: span 6; }
+    .col-12 { grid-column: span 12; }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .card-desc {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 310px;
+      width: 100%;
+    }
+
+    /* Drawdown Deep-Dive Section */
+    .drawdown-section {
+      background: linear-gradient(145deg, rgba(35, 19, 34, 0.85), rgba(22, 32, 51, 0.96));
+      border: 1px solid rgba(251, 113, 133, 0.38);
+      border-radius: 16px;
+      padding: 24px 26px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .drawdown-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(251, 113, 133, 0.22);
+    }
+
+    .drawdown-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #ffe4e6;
+    }
+
+    .alert-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.18);
+      border: 1px solid rgba(251, 113, 133, 0.45);
+      color: var(--accent-rose);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .divergence-banner {
+      background: rgba(15, 23, 42, 0.72);
+      border-left: 4px solid var(--accent-rose);
+      padding: 14px 16px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .reasons-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(280px, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .reason-card {
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+
+    .reason-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .reason-heading {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .impact-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .impact-high {
+      background: rgba(251, 113, 133, 0.18);
+      color: var(--accent-rose);
+      border: 1px solid rgba(251, 113, 133, 0.35);
+    }
+
+    .impact-med {
+      background: rgba(251, 191, 36, 0.16);
+      color: var(--accent-amber);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+
+    .reason-card p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    .takeaway-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: #d1fae5;
+    }
+
+    /* Data Table */
+    .table-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      overflow: hidden;
+      margin-bottom: 22px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    thead th {
+      background: #0f172a;
+      color: var(--text-secondary);
+      font-weight: 700;
+      text-align: right;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    thead th:first-child,
+    thead th:nth-child(2),
+    thead th:last-child {
+      text-align: left;
+    }
+
+    thead th:hover {
+      color: var(--accent-blue);
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(38, 52, 77, 0.6);
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    tbody td:first-child,
+    tbody td:nth-child(2),
+    tbody td:last-child {
+      text-align: left;
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .note-cell {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      white-space: normal;
+      min-width: 190px;
+    }
+
+    /* Footer */
+    .footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 18px 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--accent-blue);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    .back-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 13px;
+      border-radius: 9px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-blue);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(56, 189, 248, 0.26);
+      color: #ffffff;
+      transform: translateX(-2px);
+    }
+
+    .back-btn-secondary {
+      background: rgba(30, 41, 59, 0.85);
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+
+    .back-btn-secondary:hover {
+      background: rgba(51, 65, 85, 0.9);
+      border-color: var(--text-secondary);
+      color: #ffffff;
+    }
+
+    @media (max-width: 1100px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .col-7, .col-5, .col-6 { grid-column: span 12; }
+    }
+
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: 1fr; }
+      .reasons-grid { grid-template-columns: 1fr; }
+      .source-links { align-items: flex-start; }
+      .link-group { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand-block">
+        <div class="back-nav">
+          <a class="back-btn" href="index.html">← 回到履歷首頁</a>
+          <a class="back-btn back-btn-secondary" href="portfolio.html">← 回到作品簡介</a>
+        </div>
+        <div class="ticker-row">
+          <span class="badge badge-ticker">TWSE/TPEx: 5274</span>
+          <span class="badge badge-sector">半導體業 · 全球伺服器 BMC 龍頭</span>
+          <span class="badge badge-unit" id="unitBadge">金額單位：新台幣億元 (NT$ 100M)</span>
+        </div>
+        <h1>信驊科技 (ASPEED 5274) 企業財報與營運多維度戰情室</h1>
+        <p class="subtitle">涵蓋近 8 季公開合併財報核心指標（2024 Q4 – 2026 Q3）、雙率獲利品質追蹤，以及近期股價劇烈修正深度歸因分析</p>
+      </div>
+
+      <div class="source-links">
+        <span class="source-label">官方與第三方財報查核來源（新分頁開啟）</span>
+        <div class="link-group">
+          <a class="source-btn" href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">
+            🏛️ 公開資訊觀測站 (MOPS) ↗
+          </a>
+          <a class="source-btn" href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5274" target="_blank" rel="noopener noreferrer">
+            📊 Goodinfo! 5274 季度財報 ↗
+          </a>
+          <a class="source-btn" href="https://statementdog.com/analysis/5274" target="_blank" rel="noopener noreferrer">
+            🐶 財報狗 5274 財務分析 ↗
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Interactive Controls -->
+    <section class="controls-bar" aria-label="Dashboard Filters">
+      <div class="control-group">
+        <span class="control-label">統計區間：</span>
+        <button class="pill-btn active" data-range="all">近 8 季 (2024Q4–2026Q3)</button>
+        <button class="pill-btn" data-range="2025">2025 全年度 (Q1–Q4)</button>
+        <button class="pill-btn" data-range="2026">2026 前三季 (Q1–Q3)</button>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">金額單位：</span>
+        <button class="pill-btn active" data-unit="100m">新台幣億元</button>
+        <button class="pill-btn" data-unit="m">新台幣百萬元</button>
+        <button class="export-btn" id="exportCsvBtn">⬇ 匯出 CSV 財報表</button>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Charts Grid -->
+    <section class="charts-grid">
+      <div class="chart-card col-7">
+        <div class="card-header">
+          <div>
+            <div class="card-title">營收與三級獲利規模趨勢</div>
+            <div class="card-desc">營業收入、營業毛利、營業利益與稅後淨利多季對比（2026 年受 AI 伺服器與 AST2700 放量大幅跳升）</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="revenueProfitChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card col-5">
+        <div class="card-header">
+          <div>
+            <div class="card-title">毛利率 vs. 營業利益率走勢</div>
+            <div class="card-desc">2026 Q2 毛利率創 72.00% 高峰，Q3 回落至 69.48%（季減 2.52 個百分點）</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="marginChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card col-6">
+        <div class="card-header">
+          <div>
+            <div class="card-title">單季營收 QoQ 季增率與稅後淨利變化</div>
+            <div class="card-desc">觀察 2025 Q2 業外匯損影響與 2026 年連三季雙位數季增動能</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="growthChart"></canvas>
+        </div>
+      </div>
+
+      <div class="chart-card col-6">
+        <div class="card-header">
+          <div>
+            <div class="card-title">最新季度 (2026 Q3) 營收結構拆解</div>
+            <div class="card-desc">單季營收 47.86 億元：營業成本、營業費用、業外與所得稅及稅後淨利佔比</div>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="structureChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep-Dive: Why the stock dropped sharply recently -->
+    <section class="drawdown-section">
+      <div class="drawdown-header">
+        <div class="drawdown-title">
+          <span>📉 深度歸因：為何信驊 (5274) 基本面創高，近期股價卻跌勢如此兇猛？</span>
+        </div>
+        <span class="alert-pill">2026 下半年高點 21,800 元 → 波段腰斬 / 多次跌破萬元</span>
+      </div>
+
+      <div class="divergence-banner">
+        <strong>核心矛盾（基本面 vs. 股價背離）：</strong>信驊 2026 年前三季累計營收已達 <strong>118.04 億元</strong>，Q3 單季營收更創下 <strong>47.86 億元</strong>歷史新高。然而股價自 2026 年 9 月歷史天價 21,800 元一路大幅修正、甚至波段腰斬並數度失守萬元關卡，主因並非競爭力喪失，而是<strong>「極高估值遇上 AI 資本支出雜音、外資降評、毛利率微幅回落與系統性賣壓」</strong>四重利空共振。
+      </div>
+
+      <div class="reasons-grid">
+        <div class="reason-card">
+          <div class="reason-top">
+            <span class="reason-heading">1. 外資降評與 CSP 資本支出放緩疑慮</span>
+            <span class="impact-tag impact-high">衝擊度：極高（主因）</span>
+          </div>
+          <p>
+            市場擔憂微軟、Google、Meta 等大型雲端服務商（CSP）在 AI 基礎建設的巨額投入面臨回報期拉長（入不敷出）風險。美系與亞系外資指出，受美國總經與政策變數、資料中心專案審批與建置時程遞延影響，未來 2–4 季雲端半導體供應鏈風險升溫，因而將信驊調降評等並大砍目標價，直接引爆法人機構停損賣壓。
+          </p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-top">
+            <span class="reason-heading">2. 極高本益比面臨「殺估值 (Valuation Compression)」</span>
+            <span class="impact-tag impact-high">衝擊度：極高</span>
+          </div>
+          <p>
+            受惠 AI 狂熱，信驊曾創下台股史上首檔「萬元股」與 21,800 元天價，市場已將未來數年的高成長充分定價（Priced for Perfection）。一旦資金對 AI 成長斜率轉趨保守，高估值電子權值股首當其衝，即便營收仍創新高，本益比下修仍會帶來劇烈的價格修正。
+          </p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-top">
+            <span class="reason-heading">3. 2026 Q3 財報「美中不足」— 毛利率季減與成本壓力</span>
+            <span class="impact-tag impact-med">衝擊度：中高（導火線）</span>
+          </div>
+          <p>
+            雖然 2026 Q3 營收（47.86 億元）與稅後淨利（20.05 億元）續揚，但單季毛利率由 Q2 的 <strong>72.00%</strong> 下滑 <strong>2.52 個百分點</strong>至 <strong>69.48%</strong>，且因上游原料漲價與供應鏈成本影響，營業費用率高於預期，未完全打消市場對獲利結構的疑慮，成為資金逢高調節的導火線。
+          </p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-top">
+            <span class="reason-heading">4. 台美大盤系統性震盪與高價股提款效應</span>
+            <span class="impact-tag impact-med">衝擊度：中高</span>
+          </div>
+          <p>
+            2026 年 11 月至 12 月期間，受美國政府關門風險、Neocloud 融資疑慮與美股科技股回檔影響，台股指數多次單日重挫千點以上。在市場恐慌與流動性緊縮氛圍下，漲幅已大、流動性高且外資持股比重高的千金／萬元 AI 權值股，往往成為主力與外資優先提現與砍倉的標的。
+          </p>
+        </div>
+      </div>
+
+      <div class="takeaway-box">
+        <strong>📌 BI 戰情室追蹤重點：</strong>信驊在全球伺服器 BMC 晶片市佔率與新一代 12nm <strong>AST2700</strong> 滲透率仍居絕對領先地位。後續觀察止跌訊號應聚焦三項指標：(1) <strong>毛利率能否守穩 69%–70% 區間</strong>、(2) <strong>北美 CSP 2027 年 CapEx 指引是否上修</strong>、(3) <strong>外資賣超力道何時收斂</strong>。
+      </div>
+    </section>
+
+    <!-- Data Table -->
+    <section class="table-card">
+      <div class="card-header">
+        <div>
+          <div class="card-title">信驊 (5274) 近 8 季合併損益表核心數據明細</div>
+          <div class="card-desc">點擊欄位標題可排序；金額單位依上方切換器即時換算（原始公開財報以新台幣千元／億元揭露）</div>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="financialTable">
+          <thead>
+            <tr>
+              <th data-key="year">年度 ⇅</th>
+              <th data-key="quarter">季度 ⇅</th>
+              <th data-key="revenue">營業收入 ⇅</th>
+              <th data-key="grossProfit">營業毛利 ⇅</th>
+              <th data-key="opIncome">營業利益 ⇅</th>
+              <th data-key="netIncome">稅後淨利 ⇅</th>
+              <th data-key="grossMargin">毛利率 (%) ⇅</th>
+              <th data-key="opMargin">營益率 (%) ⇅</th>
+              <th>營運與財務備註</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div>
+        資料整理基準：2024 Q4 – 2026 Q3 公開合併財務報告（2026 Q4 尚未公告完整季報）。本戰情室僅供財務數據視覺化與研究參考，不構成投資建議。
+      </div>
+      <div class="footer-links">
+        <a href="https://mops.twse.com.tw/" target="_blank" rel="noopener noreferrer">公開資訊觀測站 (MOPS) ↗</a>
+        <a href="https://goodinfo.tw/tw/StockFinDetail.asp?RPT_CAT=IS_M_QUAR&STOCK_ID=5274" target="_blank" rel="noopener noreferrer">Goodinfo! 5274 ↗</a>
+        <a href="https://statementdog.com/analysis/5274" target="_blank" rel="noopener noreferrer">財報狗 5274 ↗</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    // Verified 8-quarter public financial data for ASPEED (5274), base unit: NT$ 100 Million (億元)
+    const rawFinancialData = [
+      {
+        id: '2024Q4', year: 2024, quarter: 'Q4',
+        revenue: 21.04, grossProfit: 13.77, opIncome: 10.00, netIncome: 9.43,
+        grossMargin: 65.45, opMargin: 47.55,
+        note: 'AI 與一般伺服器需求同步回溫，單季 EPS 24.95 元'
+      },
+      {
+        id: '2025Q1', year: 2025, quarter: 'Q1',
+        revenue: 20.65, grossProfit: 13.68, opIncome: 10.27, netIncome: 8.87,
+        grossMargin: 66.23, opMargin: 49.73,
+        note: '淡季不淡，營益率逼近 50% 大關'
+      },
+      {
+        id: '2025Q2', year: 2025, quarter: 'Q2',
+        revenue: 22.47, grossProfit: 15.25, opIncome: 11.84, netIncome: 6.29,
+        grossMargin: 67.88, opMargin: 52.71,
+        note: '本業營益率跳升至 52.71%；稅後淨利受新台幣急升之業外匯損影響'
+      },
+      {
+        id: '2025Q3', year: 2025, quarter: 'Q3',
+        revenue: 23.30, grossProfit: 16.14, opIncome: 12.31, netIncome: 12.14,
+        grossMargin: 69.26, opMargin: 52.85,
+        note: '匯率影響淡化，本業與稅後獲利同步創當時新高'
+      },
+      {
+        id: '2025Q4', year: 2025, quarter: 'Q4',
+        revenue: 24.43, grossProfit: 16.72, opIncome: 12.18, netIncome: 11.98,
+        grossMargin: 68.45, opMargin: 49.84,
+        note: '2025 全年營收 90.85 億、EPS 103.92 元創歷史紀錄'
+      },
+      {
+        id: '2026Q1', year: 2026, quarter: 'Q1',
+        revenue: 31.47, grossProfit: 21.77, opIncome: 16.59, netIncome: 14.14,
+        grossMargin: 69.18, opMargin: 52.72,
+        note: '新一代 12nm AST2700 放量，單季營收首度突破 30 億元'
+      },
+      {
+        id: '2026Q2', year: 2026, quarter: 'Q2',
+        revenue: 38.71, grossProfit: 27.88, opIncome: 20.86, netIncome: 18.42,
+        grossMargin: 72.00, opMargin: 53.88,
+        note: '毛利率衝上 72.00%、營益率 53.88%，創近 8 季雙率高峰'
+      },
+      {
+        id: '2026Q3', year: 2026, quarter: 'Q3',
+        revenue: 47.86, grossProfit: 33.25, opIncome: 24.96, netIncome: 20.05,
+        grossMargin: 69.48, opMargin: 52.16,
+        note: '營收創歷史新高，惟毛利率季減 2.52 ppt 且費用率偏高引發市場賣壓'
+      }
+    ];
+
+    let state = {
+      range: 'all',
+      unit: '100m', // '100m' (億元) or 'm' (百萬元)
+      sortKey: null,
+      sortAsc: true
+    };
+
+    let charts = {};
+
+    function getFilteredData() {
+      let data = [...rawFinancialData];
+      if (state.range === '2025') data = data.filter(d => d.year === 2025);
+      if (state.range === '2026') data = data.filter(d => d.year === 2026);
+      if (state.sortKey) {
+        data.sort((a, b) => {
+          const valA = a[state.sortKey];
+          const valB = b[state.sortKey];
+          if (typeof valA === 'string') {
+            return state.sortAsc ? valA.localeCompare(valB) : valB.localeCompare(valA);
+          }
+          return state.sortAsc ? valA - valB : valB - valA;
+        });
+      }
+      return data;
+    }
+
+    function scaleMoney(valIn100M) {
+      return state.unit === '100m' ? valIn100M : +(valIn100M * 100).toFixed(0);
+    }
+
+    function formatMoney(valIn100M) {
+      if (state.unit === '100m') {
+        return `${valIn100M.toFixed(2)} 億`;
+      }
+      return `${Math.round(valIn100M * 100).toLocaleString('en-US')} 百萬`;
+    }
+
+    function getUnitLabel() {
+      return state.unit === '100m' ? '新台幣億元' : '新台幣百萬元';
+    }
+
+    function renderKPIs(data) {
+      const latest = data[data.length - 1];
+      const prev = data.length > 1 ? data[data.length - 2] : null;
+      const revQoQ = prev ? (((latest.revenue - prev.revenue) / prev.revenue) * 100).toFixed(1) : null;
+      const netQoQ = prev ? (((latest.netIncome - prev.netIncome) / prev.netIncome) * 100).toFixed(1) : null;
+      const gmDiff = prev ? (latest.grossMargin - prev.grossMargin).toFixed(2) : null;
+      const omDiff = prev ? (latest.opMargin - prev.opMargin).toFixed(2) : null;
+
+      const totalRev = data.reduce((acc, d) => acc + d.revenue, 0);
+
+      const cards = [
+        {
+          title: `最新單季營收 (${latest.id})`,
+          value: formatMoney(latest.revenue),
+          badge: revQoQ !== null ? `QoQ ${revQoQ >= 0 ? '+' : ''}${revQoQ}%` : '區間最新',
+          badgeClass: revQoQ >= 0 ? 'delta-up' : 'delta-down',
+          sub: `區間累計：${formatMoney(totalRev)}`
+        },
+        {
+          title: `營業毛利 & 毛利率 (${latest.id})`,
+          value: `${latest.grossMargin.toFixed(2)}%`,
+          badge: gmDiff !== null ? `QoQ ${gmDiff >= 0 ? '+' : ''}${gmDiff} ppt` : '毛利率',
+          badgeClass: gmDiff >= 0 ? 'delta-up' : 'delta-down',
+          sub: `毛利金額：${formatMoney(latest.grossProfit)}`
+        },
+        {
+          title: `營業利益 & 營益率 (${latest.id})`,
+          value: `${latest.opMargin.toFixed(2)}%`,
+          badge: omDiff !== null ? `QoQ ${omDiff >= 0 ? '+' : ''}${omDiff} ppt` : '營益率',
+          badgeClass: omDiff >= 0 ? 'delta-up' : 'delta-down',
+          sub: `營業利益：${formatMoney(latest.opIncome)}`
+        },
+        {
+          title: `單季稅後淨利 (${latest.id})`,
+          value: formatMoney(latest.netIncome),
+          badge: netQoQ !== null ? `QoQ ${netQoQ >= 0 ? '+' : ''}${netQoQ}%` : '淨利表現',
+          badgeClass: netQoQ >= 0 ? 'delta-up' : 'delta-down',
+          sub: `淨利率：${((latest.netIncome / latest.revenue) * 100).toFixed(2)}%`
+        }
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = cards.map(c => `
+        <div class="kpi-card">
+          <div class="kpi-title"><span>${c.title}</span></div>
+          <div class="kpi-value">${c.value}</div>
+          <div class="kpi-meta">
+            <span class="${c.badgeClass}">${c.badge}</span>
+            <span style="color: var(--text-secondary)">${c.sub}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderCharts(data) {
+      const chronological = [...data].sort((a, b) => a.id.localeCompare(b.id));
+      const labels = chronological.map(d => d.id);
+      const unitText = getUnitLabel();
+
+      Object.values(charts).forEach(ch => ch && ch.destroy());
+
+      const commonGrid = { color: 'rgba(148, 163, 184, 0.12)' };
+      const commonTick = { color: '#94a3b8', font: { size: 11 } };
+
+      // 1. Revenue & Profit Grouped Bar
+      charts.revProfit = new Chart(document.getElementById('revenueProfitChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            { label: `營業收入 (${unitText})`, data: chronological.map(d => scaleMoney(d.revenue)), backgroundColor: 'rgba(56, 189, 248, 0.82)', borderRadius: 4 },
+            { label: `營業毛利 (${unitText})`, data: chronological.map(d => scaleMoney(d.grossProfit)), backgroundColor: 'rgba(129, 140, 248, 0.82)', borderRadius: 4 },
+            { label: `營業利益 (${unitText})`, data: chronological.map(d => scaleMoney(d.opIncome)), backgroundColor: 'rgba(52, 211, 153, 0.82)', borderRadius: 4 },
+            { label: `稅後淨利 (${unitText})`, data: chronological.map(d => scaleMoney(d.netIncome)), backgroundColor: 'rgba(251, 191, 36, 0.85)', borderRadius: 4 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', boxWidth: 12 } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: commonTick },
+            y: { grid: commonGrid, ticks: commonTick }
+          }
+        }
+      });
+
+      // 2. Margin Line Chart
+      charts.margin = new Chart(document.getElementById('marginChart'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '毛利率 (%)',
+              data: chronological.map(d => d.grossMargin),
+              borderColor: '#38bdf8',
+              backgroundColor: 'rgba(56, 189, 248, 0.15)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 5,
+              pointBackgroundColor: '#38bdf8'
+            },
+            {
+              label: '營益率 (%)',
+              data: chronological.map(d => d.opMargin),
+              borderColor: '#34d399',
+              backgroundColor: 'rgba(52, 211, 153, 0.12)',
+              fill: true,
+              tension: 0.3,
+              pointRadius: 5,
+              pointBackgroundColor: '#34d399'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', boxWidth: 12 } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: commonTick },
+            y: {
+              grid: commonGrid,
+              ticks: { ...commonTick, callback: v => v + '%' },
+              suggestedMin: 42,
+              suggestedMax: 76
+            }
+          }
+        }
+      });
+
+      // 3. QoQ Growth & Net Income Momentum
+      const qoqSeries = chronological.map((d) => {
+        const idx = rawFinancialData.findIndex(r => r.id === d.id);
+        if (idx <= 0) return 0;
+        const prev = rawFinancialData[idx - 1];
+        return +(((d.revenue - prev.revenue) / prev.revenue) * 100).toFixed(2);
+      });
+
+      charts.growth = new Chart(document.getElementById('growthChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '營收季增率 QoQ (%)',
+              data: qoqSeries,
+              backgroundColor: qoqSeries.map(v => v >= 0 ? 'rgba(52, 211, 153, 0.78)' : 'rgba(251, 113, 133, 0.82)'),
+              borderRadius: 5,
+              yAxisID: 'y'
+            },
+            {
+              label: `稅後淨利 (${unitText})`,
+              data: chronological.map(d => scaleMoney(d.netIncome)),
+              type: 'line',
+              borderColor: '#fbbf24',
+              backgroundColor: '#fbbf24',
+              tension: 0.3,
+              pointRadius: 4,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: 'index', intersect: false },
+          plugins: {
+            legend: { labels: { color: '#cbd5e1', boxWidth: 12 } }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: commonTick },
+            y: {
+              position: 'left',
+              grid: commonGrid,
+              ticks: { ...commonTick, callback: v => v + '%' }
+            },
+            y1: {
+              position: 'right',
+              grid: { display: false },
+              ticks: commonTick
+            }
+          }
+        }
+      });
+
+      // 4. 2026 Q3 Cost & Profit Structure Doughnut
+      const q3 = rawFinancialData[rawFinancialData.length - 1];
+      const cost = +(q3.revenue - q3.grossProfit).toFixed(2);
+      const opex = +(q3.grossProfit - q3.opIncome).toFixed(2);
+      const nonOpAndTax = +(q3.opIncome - q3.netIncome).toFixed(2);
+
+      charts.structure = new Chart(document.getElementById('structureChart'), {
+        type: 'doughnut',
+        data: {
+          labels: [
+            `稅後淨利 (${formatMoney(q3.netIncome)})`,
+            `營業成本 (${formatMoney(cost)})`,
+            `營業費用 (${formatMoney(opex)})`,
+            `業外及所得稅淨影響 (${formatMoney(nonOpAndTax)})`
+          ],
+          datasets: [{
+            data: [q3.netIncome, cost, opex, nonOpAndTax],
+            backgroundColor: ['#34d399', '#fb7185', '#818cf8', '#fbbf24'],
+            borderColor: '#162033',
+            borderWidth: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: { color: '#cbd5e1', padding: 14, boxWidth: 12 }
+            }
+          }
+        }
+      });
+    }
+
+    function renderTable(data) {
+      const tbody = document.getElementById('tableBody');
+      tbody.innerHTML = data.map(d => `
+        <tr>
+          <td><strong>${d.year}</strong></td>
+          <td><span class="badge badge-ticker" style="padding:2px 8px;">${d.quarter}</span></td>
+          <td><strong>${formatMoney(d.revenue)}</strong></td>
+          <td>${formatMoney(d.grossProfit)}</td>
+          <td>${formatMoney(d.opIncome)}</td>
+          <td>${formatMoney(d.netIncome)}</td>
+          <td style="color:${d.grossMargin >= 70 ? '#34d399' : '#38bdf8'};font-weight:700;">${d.grossMargin.toFixed(2)}%</td>
+          <td style="color:${d.opMargin >= 52 ? '#34d399' : '#cbd5e1'};font-weight:600;">${d.opMargin.toFixed(2)}%</td>
+          <td class="note-cell">${d.note}</td>
+        </tr>
+      `).join('');
+    }
+
+    function updateAll() {
+      document.getElementById('unitBadge').textContent =
+        state.unit === '100m' ? '金額單位：新台幣億元 (NT$ 100M)' : '金額單位：新台幣百萬元 (NT$ 1M)';
+      const data = getFilteredData();
+      renderKPIs(data);
+      renderCharts(data);
+      renderTable(data);
+    }
+
+    // Event Listeners
+    document.querySelectorAll('[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.range = btn.dataset.range;
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll('[data-unit]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-unit]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.unit = btn.dataset.unit;
+        updateAll();
+      });
+    });
+
+    document.querySelectorAll('thead th[data-key]').forEach(th => {
+      th.addEventListener('click', () => {
+        const key = th.dataset.key;
+        if (state.sortKey === key) {
+          state.sortAsc = !state.sortAsc;
+        } else {
+          state.sortKey = key;
+          state.sortAsc = true;
+        }
+        updateAll();
+      });
+    });
+
+    document.getElementById('exportCsvBtn').addEventListener('click', () => {
+      const data = getFilteredData();
+      const unitHeader = state.unit === '100m' ? '億元' : '百萬元';
+      const headers = ['年度', '季度', `營業收入(${unitHeader})`, `營業毛利(${unitHeader})`, `營業利益(${unitHeader})`, `稅後淨利(${unitHeader})`, '毛利率(%)', '營益率(%)', '備註'];
+      const rows = data.map(d => [
+        d.year, d.quarter,
+        scaleMoney(d.revenue), scaleMoney(d.grossProfit), scaleMoney(d.opIncome), scaleMoney(d.netIncome),
+        d.grossMargin.toFixed(2), d.opMargin.toFixed(2), `"${d.note}"`
+      ]);
+      const csv = '\uFEFF' + [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ASPEED_5274_Financials_${state.range}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    updateAll();
+  </script>
+</body>
+</html>
